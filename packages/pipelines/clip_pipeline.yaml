@@ -1,0 +1,28 @@
+name: clipforge_pipeline
+version: 1
+stages:
+  - name: ingest
+    steps:
+      - id: download_video
+        uses: live_analyzer.download
+      - id: transcribe
+        uses: live_analyzer.transcribe
+      - id: detect_moments
+        uses: live_analyzer.detect_moments
+  - name: craft
+    steps:
+      - id: storytelling
+        uses: storytelling.generate
+  - name: edit
+    steps:
+      - id: clip_and_format
+        uses: video_editor.cut_and_format
+      - id: burn_subtitles
+        uses: video_editor.burn_subtitles
+      - id: apply_template
+        uses: video_editor.apply_template
+  - name: validate
+    steps:
+      - id: ux_guardian
+        uses: ux_guardian.validate
+        on_fail: regenerate
